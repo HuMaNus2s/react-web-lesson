@@ -4,10 +4,53 @@
   padding: 0;
 }
 
+:root {
+  color-scheme: light dark;
+  --body-bg-color: #f8f9fa;
+  --text-color: #212529;
+  --btn-bg-primary-color: rgba(0, 0, 0, 0.149); 
+  --btn-primary-color: #000000;
+  --btn-primary-shadow-1: rgba(0, 0, 0, 0.161);
+  --btn-primary-shadow-2: rgba(255, 255, 255, 0.231);
+
+  --shadow-sm-color: rgba(0, 0, 0, 0.075);
+  --shadow-color: rgba(0, 0, 0, 0.15);
+  --shadow-lg-color: rgba(0, 0, 0, 0.175);
+   
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --body-bg-color: #171717;
+    --text-color: #fff;
+    --btn-bg-primary-color: #ffffff69; 
+    --btn-primary-color: #ffffff;
+    --btn-primary-shadow-1: #ffffff29;
+    --btn-primary-shadow-2: #ffffff3b;
+
+    --shadow-sm-color: rgba(255, 255, 255, 0.075);
+    --shadow-color: rgba(255, 255, 255, 0.15);
+    --shadow-lg-color: rgba(255, 255, 255, 0.175);
+  }
+
+  .btn-outline-primary {
+    background-color: transparent;
+    color: rgba(0, 0, 0, 0.25);
+    border-color: rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+    &:hover {
+      box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+      background-color: rgba(0, 0, 0, 0.15); 
+      color: #fff; 
+      border-color: rgba(0, 0, 0, 0.00);
+    }
+  }
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f8f9fa;
-  color: #212529;
+  background: var(--body-background);
+  color: var(--text-color);
   line-height: 1.5;
 }
 
@@ -189,9 +232,9 @@ h2 {
 .rounded-pill { border-radius: 50rem; }
 .rounded-circle { border-radius: 50%; }
 
-.shadow-sm { box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
-.shadow { box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); }
-.shadow-lg { box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175); }
+.shadow-sm { box-shadow: 0 0.125rem 0.25rem var(--shadow-sm-color) }
+.shadow { box-shadow: 0 0.5rem 1rem var(--shadow-color) }
+.shadow-lg { box-shadow: 0 1rem 3rem var(--shadow-lg-color) }
 
 .w-25 { width: 25%; }
 .w-50 { width: 50%; }
@@ -226,11 +269,11 @@ h2 {
 }
 
 .btn-primary {
-  background-color: rgba(0, 0, 0, 0.15);
-  color: #000000;
+  background-color: var(--btn-bg-primary-color);
+  color: var(--btn-primary-color);
   transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
   &:hover {
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    box-shadow: var(--btn-primary-shadow-1) 0px 3px 6px, var(--btn-primary-shadow-2) 0px 3px 6px;
   }
 }
 
@@ -396,5 +439,3 @@ textarea.form-control {
     transform: translate(0px, 0px);
   }
 }
-
-

@@ -3,8 +3,11 @@ import Profile from '../components/Profile';
 import PostForm from '../components/PostForm';
 import Settings from './Settings.jsx';
 
+import { useTheme } from '../context/ThemeContext';
+
 function HomePage({ profileData, postData }) {
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="container py-4" style={{ maxWidth: '800px' }}>
@@ -21,6 +24,9 @@ function HomePage({ profileData, postData }) {
         >
           Настройки
         </Link>
+        <button onClick={toggleTheme} className='btn rounded-2 border-0'>
+          {theme === "light" ? " ☀ " : "🌙"}
+        </button>
       </nav>
 
       <Routes>

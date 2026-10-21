@@ -44,11 +44,11 @@ function Messages({ post, onDelete, comments, setComments }) {
           )}
         </div>
 
-        <div className="px-4 pt-2 d-flex gap-2">
+        <div className="px-4 pt-2 d-flex gap-2 ">
           <Like />
           <button 
             onClick={() => setIsFormVisible(!isFormVisible)}
-            className="icon-button rounded-2"
+            className="icon-button rounded-2 border-0"
             title={isFormVisible ? "Скрыть комментарии" : "Написать комментарий"}
           >
             {postComments.length} 💬

@@ -3,6 +3,7 @@ import './App.css';
 import HomePage from './Pages/Home';
 
 function App() {
+
   const getFromStorage = (key, defaultValue) => {
     try {
       const item = window.localStorage.getItem(key);

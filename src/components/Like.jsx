@@ -6,7 +6,7 @@ function Like() {
   return (
     <div className="text-nowrap">
       <button onClick={() => setCount(count + 1)}
-        className="icon-button rounded-2"  
+        className="icon-button rounded-2 border-0"  
       >
         {count} 👍
       </button>
