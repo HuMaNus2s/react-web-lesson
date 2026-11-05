@@ -9,6 +9,7 @@ export function ThemeProvider({children}) {
 
     useEffect(() => {
         localStorage.setItem("theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.setProperty('color-scheme', theme);
     }, [theme]);
 

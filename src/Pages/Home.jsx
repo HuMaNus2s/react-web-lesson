@@ -19,12 +19,30 @@ function HomePage({ profileData, postData }) {
           Главная
         </Link>
         <Link 
+          to="/profile" 
+          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+        >
+          Моя страница
+        </Link>
+        <Link 
           to="/settings" 
           className={`btn ${location.pathname === '/settings' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
         >
           Настройки
         </Link>
-        <button onClick={toggleTheme} className='btn rounded-2 border-0'>
+        <Link 
+          to="/about" 
+          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+        >
+          О проекте
+        </Link>
+        <Link 
+          to="/weather" 
+          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+        >
+          Погода
+        </Link>
+        <button onClick={toggleTheme} className='btn btn-primary rounded-2 border-0'>
           {theme === "light" ? " ☀ " : "🌙"}
         </button>
       </nav>
@@ -36,8 +54,23 @@ function HomePage({ profileData, postData }) {
             <PostForm data={postData} />
           </>
         } />
+
+        <Route path="/profile" element={
+          <>
+            <Profile data={profileData} />
+            <PostForm data={postData} />
+          </>
+        } />
+
+        <Route path="/about" element={
+          <Settings data={profileData}/>
+        } />
         
         <Route path="/settings" element={
+          <Settings data={profileData}/>
+        } />
+
+        <Route path="/weather" element={
           <Settings data={profileData}/>
         } />
       </Routes>
