@@ -1,18 +1,12 @@
 
-import UserForm from '../components/UserForm'
-import UploadAvatar from '../components/UploadAvatar';
+import Weather from "../components/Weather";
 
-function Settings({data}) {
+function WeatherPage() {
     return (
         <section className="container">
-            <h1 className='text-center'>Настройки</h1>
-            <h2>Настройки профиля</h2>
-            <UploadAvatar data={data}/>
-            <UserForm
-              data={data}
-            />
+            <Weather />
         </section>
     );
 }
 
-export default Settings;
+export default WeatherPage;

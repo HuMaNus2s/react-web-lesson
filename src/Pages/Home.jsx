@@ -2,6 +2,8 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Profile from '../components/Profile';
 import PostForm from '../components/PostForm';
 import Settings from './Settings.jsx';
+import Weather from './Weather.jsx';
+import CurrencyPage from './CurrencyPage.jsx';
 
 import { useTheme } from '../context/ThemeContext';
 
@@ -10,7 +12,7 @@ function HomePage({ profileData, postData }) {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="container py-4" style={{ maxWidth: '800px' }}>
+    <div className="container py-4" style={{ maxWidth: '900px' }}>
       <nav className="d-flex justify-content-center gap-3 mb-4">
         <Link 
           to="/" 
@@ -20,7 +22,7 @@ function HomePage({ profileData, postData }) {
         </Link>
         <Link 
           to="/profile" 
-          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+          className={`btn ${location.pathname === '/profile' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
         >
           Моя страница
         </Link>
@@ -32,15 +34,22 @@ function HomePage({ profileData, postData }) {
         </Link>
         <Link 
           to="/about" 
-          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+          className={`btn ${location.pathname === '/about' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
         >
           О проекте
         </Link>
         <Link 
           to="/weather" 
-          className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+          className={`btn ${location.pathname === '/weather' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
         >
           Погода
+        </Link>
+
+        <Link 
+          to="/currency" 
+          className={`btn ${location.pathname === '/currency' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+        >
+          Валюта
         </Link>
         <button onClick={toggleTheme} className='btn btn-primary rounded-2 border-0'>
           {theme === "light" ? " ☀ " : "🌙"}
@@ -71,7 +80,11 @@ function HomePage({ profileData, postData }) {
         } />
 
         <Route path="/weather" element={
-          <Settings data={profileData}/>
+          <Weather />
+        } />
+
+        <Route path="/currency" element={
+          <CurrencyPage />
         } />
       </Routes>
     </div>
