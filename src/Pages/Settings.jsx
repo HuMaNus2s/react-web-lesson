@@ -4,7 +4,7 @@ import UploadAvatar from '../components/UploadAvatar';
 
 function Settings({data}) {
     return (
-        <section className="container">
+        <section className="container" style={{ maxWidth: '720px' }}>
             <h1 className='text-center'>Настройки</h1>
             <h2>Настройки профиля</h2>
             <UploadAvatar data={data}/>

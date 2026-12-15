@@ -23,6 +23,7 @@ function App() {
   const [savedAge, setSavedAge] = useState(() => getFromStorage('userage', '?'));
   const [posts, setPosts] = useState(() => getFromStorage('posts', []));
   const [comments, setComments] = useState(() => getFromStorage('comments', []));
+  const [favoriteIds, setFavoriteIds] = useState(() => getFromStorage('favoritePosts', []));
 
   useEffect(() => {
     window.localStorage.setItem('posts', JSON.stringify(posts));
@@ -31,6 +32,10 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem('comments', JSON.stringify(comments));
   }, [comments]);
+
+  useEffect(() => {
+    window.localStorage.setItem('favoritePosts', JSON.stringify(favoriteIds));
+  }, [favoriteIds]);
 
   const handleSaveProfile = () => {
     if (!name.trim()) return;
@@ -53,7 +58,8 @@ function App() {
 
   const postData = {
     posts, setPosts,
-    comments, setComments
+    comments, setComments,
+    favoriteIds, setFavoriteIds
   };
 
   return (

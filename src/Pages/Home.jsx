@@ -1,9 +1,11 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Profile from '../components/Profile';
 import PostForm from '../components/PostForm';
+import Main from '../components/Main'
 import Settings from './Settings.jsx';
 import Weather from './Weather.jsx';
 import CurrencyPage from './CurrencyPage.jsx';
+import About from './About.jsx';
 
 import { useTheme } from '../context/ThemeContext';
 
@@ -12,8 +14,8 @@ function HomePage({ profileData, postData }) {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="container py-4" style={{ maxWidth: '900px' }}>
-      <nav className="d-flex justify-content-center gap-3 mb-4">
+    <div className="container py-4" style={{ maxWidth: '1000px' }}>
+      <nav className="social-nav d-flex justify-content-center gap-3 mb-4">
         <Link 
           to="/" 
           className={`btn ${location.pathname === '/' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
@@ -25,6 +27,12 @@ function HomePage({ profileData, postData }) {
           className={`btn ${location.pathname === '/profile' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
         >
           Моя страница
+        </Link>
+        <Link
+          to="/favorites"
+          className={`btn ${location.pathname === '/favorites' ? 'btn-primary shadow-sm' : 'btn-outline-primary'}`}
+        >
+          Избранное
         </Link>
         <Link 
           to="/settings" 
@@ -59,8 +67,7 @@ function HomePage({ profileData, postData }) {
       <Routes>
         <Route path="/" element={
           <>
-            <Profile data={profileData} />
-            <PostForm data={postData} />
+            <Main data={postData} />
           </>
         } />
 
@@ -71,8 +78,10 @@ function HomePage({ profileData, postData }) {
           </>
         } />
 
+        <Route path="/favorites" element={<Main data={postData} favoritesOnly />} />
+
         <Route path="/about" element={
-          <Settings data={profileData}/>
+          <About />
         } />
         
         <Route path="/settings" element={

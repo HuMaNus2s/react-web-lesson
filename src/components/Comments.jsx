@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Like from './Like.jsx'
+import Like from './Like.jsx';
 
-function CommentFunction({ comment, onDelete }) {
+function CommentFunction({ comment, onDelete, onToggleLike }) {
   return (
     <div className="card border-0 shadow-sm rounded-3 bg-light">
       <div className="card-body p-3">
@@ -16,13 +16,17 @@ function CommentFunction({ comment, onDelete }) {
           </button>
         </div>
         <p className="mb-0 small pb-2">{comment.content}</p>
-        <Like />
+        <Like
+          count={comment.likes ?? 0}
+          liked={Boolean(comment.liked)}
+          onToggle={() => onToggleLike(comment.id)}
+        />
       </div>
     </div>
   );
 }
 
-function Comments({ isVisible, comments, onAdd, onDelete }) {
+function Comments({ isVisible, comments, onAdd, onDelete, onToggleLike }) {
   const [text, setText] = useState('');
 
   const handleSubmit = (e) => {
@@ -60,6 +64,7 @@ function Comments({ isVisible, comments, onAdd, onDelete }) {
               key={comment.id}
               comment={comment}
               onDelete={onDelete}
+              onToggleLike={onToggleLike}
             />
           ))}
         </div>

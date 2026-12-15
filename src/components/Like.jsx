@@ -1,27 +1,14 @@
-import { useState } from "react";
-
-function Like() {
-  const [count, setCount] = useState(0);
-  const [like, setLike] = useState(false);
-
-  function toggle() {
-    if (like) { 
-      setCount(count - 1);
-      setLike(false);
-    } else {
-      setCount(count + 1);
-      setLike(true);
-    }
-  } 
-
+function Like({ count = 0, liked = false, onToggle }) {
   return (
-    <div className="text-nowrap">
-      <button onClick={() => toggle()}
-        className={`icon-button rounded-2 border-0 ${like ? "btn-active" : ""}`}  
-      >
-        {count} 👍
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={onToggle}
+      className={`icon-button rounded-2 border-0 ${liked ? 'btn-active' : ''}`}
+      aria-pressed={liked}
+      aria-label={liked ? 'Убрать лайк' : 'Поставить лайк'}
+    >
+      {count} 👍
+    </button>
   );
 }
 

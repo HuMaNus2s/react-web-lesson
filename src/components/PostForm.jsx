@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Messages from './Messages.jsx';
 
 function PostForm({ data }) {
-  const {posts, setPosts, comments, setComments} = data;
+  const { posts, setPosts, comments, setComments, favoriteIds, setFavoriteIds } = data;
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
 
@@ -22,7 +22,9 @@ function PostForm({ data }) {
   };
 
   const handleDelete = (id) => {
-    setPosts(posts.filter((p) => p.id !== id));
+    setPosts((currentPosts) => currentPosts.filter((post) => post.id !== id));
+    setComments((currentComments) => currentComments.filter((comment) => comment.postId !== id));
+    setFavoriteIds((currentIds) => currentIds.filter((favoriteId) => favoriteId !== id));
   };
 
   return (
@@ -70,6 +72,9 @@ function PostForm({ data }) {
               onDelete={() => handleDelete(post.id)}
               comments={comments}
               setComments={setComments}
+              setPosts={setPosts}
+              favoriteIds={favoriteIds}
+              setFavoriteIds={setFavoriteIds}
             />
           ))
         )}

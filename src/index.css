@@ -451,7 +451,7 @@ textarea.form-control {
 }
 
 @media (min-width: 576px) { .container { max-width: 540px; } }
-@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 768px) { .container { max-width: 1000px; } }
 @media (min-width: 992px) { .container { max-width: 960px; } }
 @media (min-width: 1200px) { .container { max-width: 1140px; } }
 
@@ -493,4 +493,42 @@ textarea.form-control {
 .btn-active {
   background-color: var(--btn-active);
   color: var(--btn-primary-color);
+}
+
+.social-nav {
+  flex-wrap: wrap;
+}
+
+.about-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-color);
+}
+
+.about-table th,
+.about-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--shadow-md-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.about-table th {
+  width: 34%;
+}
+
+.about-table tr:last-child th,
+.about-table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .social-nav {
+    gap: 0.5rem !important;
+  }
+
+  .about-table th,
+  .about-table td {
+    padding: 0.625rem 0.375rem;
+  }
 }
