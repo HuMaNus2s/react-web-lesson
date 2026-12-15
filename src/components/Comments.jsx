@@ -8,7 +8,7 @@ function CommentFunction({ comment, onDelete }) {
         <div className="d-flex justify-content-between align-items-start mb-1">
           <h6 className="fw-bold mb-0 fs-6">{comment.author}</h6>
           <button
-            className="btn btn-sm btn-link text-danger p-0"
+            className="btn btn-sm btn-outline-danger rounded-pill"
             onClick={() => onDelete(comment.id)}
             title="Удалить"
           >

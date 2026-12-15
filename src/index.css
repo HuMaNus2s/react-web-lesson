@@ -10,10 +10,11 @@
   --body-bg-color: #f8f9fa;
   --text-color: #212529;
 
-  --btn-bg-primary-color: rgba(0, 0, 0, 0.149); 
+  --btn-bg-primary-color: rgba(0, 0, 0, 0.15); 
   --btn-primary-color: #000000;
-  --btn-primary-shadow-1: rgba(0, 0, 0, 0.161);
-  --btn-primary-shadow-2: rgba(255, 255, 255, 0.231);
+  --btn-primary-shadow-1: rgba(0, 0, 0, 0.16);
+  --btn-primary-shadow-2: rgba(255, 255, 255, 0.23);
+  --btn-active: rgba(0, 0, 0, 0.2);
 
   --btn-border-outline-primary: rgba(0, 0, 0, 0.25);
   --btn-outline-primary-color: rgba(0, 0, 0, 0.25);
@@ -47,6 +48,7 @@
   --btn-primary-color: #ffffff;
   --btn-primary-shadow-1: #ffffff29;
   --btn-primary-shadow-2: #ffffff3b;
+  --btn-active: #ffffff48;
 
   --btn-border-outline-primary: #ffffff1c;
   --btn-outline-primary-color: rgba(255, 255, 255, 0.25);
@@ -486,4 +488,9 @@ textarea.form-control {
   &:active {
     transform: translate(0px, 0px);
   }
+}
+
+.btn-active {
+  background-color: var(--btn-active);
+  color: var(--btn-primary-color);
 }
